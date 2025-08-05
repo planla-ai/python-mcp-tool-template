@@ -23,8 +23,8 @@ MAIN_CONTAINER_NAME: "mcp-server"
 MCP_SERVER_NAME: "Data-Analysis Tools"
 TOOL_NAME: "run_python_analysis"
 TOOL_FILE_NAME: "python_analysis"
-APP_PORT="8080"
-DEFAULT_AWS_REGION="us-east-1"
+APP_PORT: "8080"
+DEFAULT_AWS_REGION: "us-east-1"
 ```
 
 ## 📝 Important Project Files and Usage
