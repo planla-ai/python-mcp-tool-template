@@ -23,7 +23,7 @@ MAIN_CONTAINER_NAME: "mcp-server"
 MCP_SERVER_NAME: "Data-Analysis Tools"
 TOOL_NAME: "run_python_analysis"
 TOOL_FILE_NAME: "python_analysis"
-APP_PORT: "8080"
+APP_PORT: "8090"
 DEFAULT_AWS_REGION: "us-east-1"
 ```
 
@@ -121,15 +121,15 @@ The project includes two versions of configuration files for different environme
 │                        EC2 Instance (Ubuntu)                    │
 │  ┌─────────────────────────────────────────────────────────────┐│
 │  │                    Docker Engine                            ││
-│  │  ┌─────────────────────┐    ┌─────────────────────────────┐ ││
-│  │  │{{SERVER_CONTAINER_NAME}} │ {{RUNNER_CONTAINER_NAME}}   │ ││
-│  │  │ (Always Running)    │    │ (Created on Demand)         │ ││
-│  │  │                     │    │                             │ ││
-│  │  │ • MCP Server        │    │ • Python 3.12               │ ││
-│  │  │ • FastAPI           │    │ • Custom Libraries          │ ││
-│  │  │ • Storage Mount     │    │ • Tool Code                 │ ││
-│  │  │ • Docker Client     │    │ • Shared Volumes            │ ││
-│  │  └─────────────────────┘    └─────────────────────────────┘ ││
+│  │  ┌─────────────────────────┐┌─────────────────────────────┐ ││
+│  │  │{{SERVER_CONTAINER_NAME}}││ {{RUNNER_CONTAINER_NAME}}   │ ││
+│  │  │ (Always Running)        ││ (Created on Demand)         │ ││
+│  │  │                         ││                             │ ││
+│  │  │ • MCP Server            ││ • Python 3.12               │ ││
+│  │  │ • FastAPI               ││ • Custom Libraries          │ ││
+│  │  │ • Storage Mount         ││ • Tool Code                 │ ││
+│  │  │ • Docker Client         ││ • Shared Volumes            │ ││
+│  │  └─────────────────────────┘└─────────────────────────────┘ ││
 │  │                                                             ││
 │  │  Shared Volumes:                                            ││
 │  │  • /tmp/s3-mounts:/s3-mounts:shared                         ││
