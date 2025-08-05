@@ -1,0 +1,15 @@
+# core server & MCP
+mcp[cli,client]==1.9.4
+docker==7.1.0
+
+# OpenAI test client
+# openai>=1.30.0
+# openai-agents
+python-dotenv>=1.0.1
+fastapi
+
+# AWS
+s3fs
+
+# TODO: Add relevant libraries for the created custom tool (Optional)
+

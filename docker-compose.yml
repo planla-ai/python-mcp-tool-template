@@ -1,0 +1,23 @@
+services:
+  {{MAIN_CONTAINER_NAME}}:
+    image: ${SERVER_URI}:latest
+    container_name: {{SERVER_CONTAINER_NAME}}
+    ports: ["{{APP_PORT}}:{{APP_PORT}}"]
+    cap_add:
+      - SYS_ADMIN # mount/unmount safe authentication
+    devices:
+      - /dev/fuse:/dev/fuse # fuse device access (for s3fs)
+    security_opt:
+      - apparmor:unconfined # apparmor security policy (for fuse operations)
+    environment:
+      - DOCKER_IMAGE=${RUNNER_URI}:{{RUNNER_VERSION}}
+      - RUNNER_TMP_HOST_DIR=/home/ubuntu/{{PROJECT_NAME}}/runner_tmp
+      - SERVER_CONTAINER_NAME={{SERVER_CONTAINER_NAME}}
+      - TRANSPORT=streamable-http
+      - HOST=0.0.0.0
+      - PORT={{APP_PORT}}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${RUNNER_TMP_HOST_DIR}:/work:rw
+      - /tmp/s3-mounts:/s3-mounts:shared # share s3 mount directory between server and runner containers
+    restart: unless-stopped
